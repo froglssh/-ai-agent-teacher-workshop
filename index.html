@@ -816,10 +816,6 @@ function route(scroll){
 tabs.slides.addEventListener('click',()=>{location.hash='slides'});
 tabs.practice.addEventListener('click',()=>{location.hash='practice-top';});
 window.addEventListener('hashchange',()=>{if(location.hash==='#practice-top'){show('practice');window.scrollTo(0,0);mark();return}route(true)});
-let first=location.hash.slice(1);
-if(!first){try{if(localStorage.getItem('hubtab')==='practice')first='practice-top'}catch(e){}}
-if(first==='practice-top'){show('practice')}else{route(!!first)}
-
 // highlight chapter in subnav
 const navLinks=[...document.querySelectorAll('.subnav a')];
 function mark(){
@@ -827,6 +823,10 @@ function mark(){
  for(const a of navLinks){const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(!el||el.closest('[hidden]'))continue;if(el.getBoundingClientRect().top<=y)cur=a}
  navLinks.forEach(a=>a.classList.toggle('on',a===cur));
 }
+let first=location.hash.slice(1);
+if(!first){try{if(localStorage.getItem('hubtab')==='practice')first='practice-top'}catch(e){}}
+if(first==='practice-top'){show('practice')}else{route(!!first)}
+
 let tick=false;window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{mark();tick=false})}},{passive:true});
 
 // copy: execCommand first (works inside iframes and on http), then the Clipboard API, then select + hint
