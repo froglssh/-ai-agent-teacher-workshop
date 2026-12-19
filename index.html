@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agent 教師研習總入口</title>
-<meta name="claude:search" content="AI Agent 教師研習的總入口網頁，分成教學簡報與實作例子兩個分頁。簡報分頁依章節呈現 120 頁內容、圖解、示意圖與逐頁解說；實作分頁有九個場景的操作說明、可複製的提示詞、素材下載與 31 個網站連結。深咖啡與橘色主調、帶有生物科吉祥物圖案的課程講義網站，像線上教材或研習手冊。">
+<meta name="claude:search" content="AI Agent 教師研習的總入口網頁，分成教學說明、實作例子與 Gemini 電腦版三個分頁。教學說明分頁依章節呈現 120 頁內容、圖解、示意圖與逐頁解說；實作分頁有九個場景的操作說明、可複製的提示詞、素材下載與 31 個網站連結。深咖啡與橘色主調、帶有生物科吉祥物圖案的課程講義網站，像線上教材或研習手冊。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -295,7 +295,7 @@ footer p{margin:4px 0}
 <div class="top"><div class="wrap">
  <div class="brand"><img src="img/biologo.webp" alt="" width="46" height="38"><span>AI Agent 教師研習</span></div>
  <div class="tabs" role="tablist">
-  <button class="tab" role="tab" id="t-slides" aria-selected="true" aria-controls="v-slides" type="button">教學簡報</button>
+  <button class="tab" role="tab" id="t-slides" aria-selected="true" aria-controls="v-slides" type="button">教學說明</button>
   <button class="tab" role="tab" id="t-practice" aria-selected="false" aria-controls="v-practice" type="button">實作例子</button>
   <button class="tab" role="tab" id="t-desk" aria-selected="false" aria-controls="v-desk" type="button">Gemini 電腦版</button>
  </div>
@@ -1008,7 +1008,7 @@ function mark(){
  navLinks.forEach(a=>a.classList.toggle('on',a===cur));
 }
 let first=location.hash.slice(1);
-if(!first){try{const s=localStorage.getItem('hubtab');if(s==='practice'||s==='desk')first=s+'-top'}catch(e){}}
+// 2026-12-19: always open on 教學說明 unless the address names another part
 if(TOPS[first]){show(TOPS[first])}else{route(!!first)}
 // keep the sticky subnav right under the header, whose height changes when the tabs wrap on phones
 const topEl=document.querySelector('.top');const setTop=()=>document.documentElement.style.setProperty('--toph',topEl.offsetHeight+'px');setTop();
